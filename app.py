@@ -85,7 +85,7 @@ db = load_data()
 # Sidebar
 with st.sidebar:
     st.markdown("## 🎬 内容指挥中心")
-    page = st.radio("工作模块", ["总览仪表盘","爆款视频拆解","AI 选题工厂","脚本生产中心","内容资产库","发布复盘","数据管理","部署与使用说明"])
+    page = st.radio("工作模块", ["总览仪表盘","爆款视频拆解","AI 选题工厂","脚本生产中心","内容资产库","发布复盘","竞品账号研究","AI 内容生产流水线","多账号运营与内容日历","飞书数据同步","视频智能分析","数据管理","部署与使用说明"])
     st.divider()
     st.markdown("### AI 接口（可选）")
     provider = st.selectbox("接口类型", ["OpenAI 兼容接口"])
@@ -252,6 +252,10 @@ elif page == "数据管理":
         for key,label in [("ideas","选题池"),("assets","素材资产"),("projects","内容项目"),("reviews","发布复盘")]:
             pd.DataFrame(db[key]).to_excel(writer,index=False,sheet_name=label)
     st.download_button("下载 Excel 工作簿",buf.getvalue(),file_name="短视频内容资产库.xlsx",mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+
+elif page in ["竞品账号研究","AI 内容生产流水线","多账号运营与内容日历","飞书数据同步","视频智能分析"]:
+    from advanced_modules import render_advanced
+    render_advanced(page, db, generate, build_prompt, model, base_url, api_key)
 
 else:
     st.subheader("部署与使用说明")
