@@ -129,28 +129,8 @@ if page == "总览仪表盘":
         st.dataframe(pd.DataFrame(db["reviews"][-5:][::-1]), use_container_width=True, hide_index=True)
 
 elif page == "爆款视频拆解":
-    st.subheader("爆款视频拆解")
-    st.caption("支持抖音链接登记、视频上传、字幕/口播粘贴。当前版本不会绕过平台权限抓取视频；链接仅作为来源记录。")
-    url = st.text_input("抖音视频链接", placeholder="https://v.douyin.com/...")
-    title = st.text_input("视频标题 / 主题")
-    uploaded = st.file_uploader("上传视频（用于人工查看；当前版本不自动转写）", type=["mp4","mov","m4v","webm"])
-    transcript = st.text_area("粘贴字幕 / 口播文案", height=180, placeholder="把视频字幕或口播内容粘贴到这里…")
-    notes = st.text_area("补充观察（画面、节奏、评论区、账号定位）", height=100)
-    platform = st.selectbox("平台", ["抖音","视频号","小红书","快手","其他"])
-    if st.button("生成拆解报告", type="primary", use_container_width=True):
-        fallback = json.dumps(simple_analysis(title, transcript, notes, platform), ensure_ascii=False, indent=2)
-        prompt = build_prompt("拆解一条短视频。分析核心主题、目标受众、开头钩子、叙事结构、情绪机制、信息密度、可复用技巧、风险和衍生选题。", f"平台：{platform}\n标题：{title}\n链接：{url}\n字幕：{transcript}\n观察：{notes}")
-        result = generate(prompt, fallback)
-        st.session_state.last_analysis = result
-        st.session_state.last_source = {"url":url,"title":title,"platform":platform,"transcript":transcript,"notes":notes}
-    if "last_analysis" in st.session_state:
-        st.markdown("### 拆解结果")
-        st.text_area("分析报告（可编辑、复制）", value=st.session_state.last_analysis, height=420)
-        if st.button("保存到内容项目 + 素材资产"):
-            src=st.session_state.get("last_source",{})
-            add_record("projects", {"项目名称":src.get("title") or "未命名视频拆解","来源链接":src.get("url",""),"平台":src.get("platform","抖音"),"阶段":"已拆解","分析报告":st.session_state.last_analysis})
-            add_record("assets", {"素材名称":(src.get("title") or "视频拆解")+"｜分析方法","类型":"爆款案例","内容":st.session_state.last_analysis,"来源":src.get("url","")})
-            st.success("已保存。")
+    from deep_analysis import render_deep_analysis
+    render_deep_analysis(db, generate, build_prompt, add_record)
 
 elif page == "AI 选题工厂":
     st.subheader("AI 选题工厂")
