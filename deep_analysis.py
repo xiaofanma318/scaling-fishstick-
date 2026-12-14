@@ -87,6 +87,7 @@ def render_deep_analysis(db, generate, build_prompt, add_record):
         positioning = c1.text_input("你的账号 / 品牌定位", placeholder="例如：服装零售门店、儿童摄影品牌")
         audience = c2.text_input("目标受众", placeholder="例如：25-40岁女性消费者")
         goal = st.selectbox("本次拆解目的", ["学习选题与流量机制", "改编成自己的视频", "品牌/门店营销转化", "竞品研究", "学习拍摄与剪辑表达"])
+        uploaded = st.file_uploader("上传视频（保留原有入口，供你人工核对；当前不会自动解析视频文件）", type=["mp4", "mov", "m4v", "webm"], key="deep_analysis_video_upload")
         transcript = st.text_area("完整字幕 / 口播文案（尽量保留原顺序和时间戳）", height=260, placeholder="建议粘贴完整字幕。若有时间戳请保留，例如 00:00-00:05。")
         notes = st.text_area("画面与运营观察（按时间顺序填写）", height=180, placeholder="例如：0-3秒人物近景+大字标题；中段切换门店实拍；结尾展示结果并引导评论。也可补充时长、点赞、评论、收藏、分享及代表评论。")
         st.caption("建议输入：完整文稿 + 至少 3 段画面观察 + 公开可见数据。数据请注明采集时间；不要粘贴他人隐私。")
@@ -102,7 +103,7 @@ def render_deep_analysis(db, generate, build_prompt, add_record):
             context = {
                 "平台": platform, "链接": url, "标题": title,
                 "分析者账号定位": positioning, "目标受众": audience,
-                "拆解目的": goal, "完整字幕": transcript, "画面与运营观察": notes,
+                "拆解目的": goal, "上传视频文件名": uploaded.name if uploaded else "", "完整字幕": transcript, "画面与运营观察": notes,
                 "字幕字符数": chars, "观察字符数": note_chars
             }
             prompt = build_prompt(
