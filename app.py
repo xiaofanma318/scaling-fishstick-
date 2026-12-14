@@ -262,4 +262,4 @@ else:
     st.markdown("[Streamlit 官方部署文档](https://docs.streamlit.io/deploy/streamlit-community-cloud)")
 
 st.divider()
-st.caption("短视频 AI 内容指挥中心 · MVP 0.1 | 先沉淀，再复用，再迭代")
+st.caption("短视频 AI 内容指挥中心 · MVP 0.3 | 先沉淀，再复用，再迭代")
