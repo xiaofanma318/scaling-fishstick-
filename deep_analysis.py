@@ -6,15 +6,15 @@ import pandas as pd
 from datetime import datetime
 
 def _count_chars(text):
-    return len(re.sub(r"\\s+", "", text or ""))
+    return len(re.sub(r"\s+", "", text or ""))
 
 def _fallback_report(title, transcript, notes, positioning, audience, goal, platform):
     text = (transcript or "").strip()
     observations = (notes or "").strip()
-    sentences = [x.strip() for x in re.split(r"[。！？!?；;\\n]+", text) if len(x.strip()) > 5]
+    sentences = [x.strip() for x in re.split(r"[。！？!?；;\n]+", text) if len(x.strip()) > 5]
     first = sentences[0] if sentences else "未提供可核验的开场文案"
     second = sentences[1] if len(sentences) > 1 else "未提供足够文本，无法可靠判断论证推进"
-    words = re.findall(r"[\\u4e00-\\u9fff]{2,}", text)
+    words = re.findall(r"[\u4e00-\u9fff]{2,}", text)
     freq = {}
     for w in words:
         if len(w) <= 6:
