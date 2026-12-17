@@ -171,7 +171,7 @@ elif page == "脚本生产中心":
 
 elif page == "双哥导演｜AI短剧分镜":
     from director_module import render_director
-    render_director(db, generate, build_prompt, add_record)
+    render_director(db, generate, build_prompt, add_record, save_data)
 
 elif page == "内容资产库":
     st.subheader("内容资产库")
