@@ -19,7 +19,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 DATA_FILE = Path("workbench_data.json")
-DEFAULT_DATA = {"ideas": [], "assets": [], "projects": [], "reviews": [], "director_projects": []}
+DEFAULT_DATA = {"ideas": [], "assets": [], "projects": [], "reviews": []}
 
 def load_data():
     if "db" in st.session_state:
@@ -85,7 +85,7 @@ db = load_data()
 # Sidebar
 with st.sidebar:
     st.markdown("## 🎬 内容指挥中心")
-    page = st.radio("工作模块", ["总览仪表盘","爆款视频拆解","AI 选题工厂","脚本生产中心","双哥导演｜AI短剧分镜","内容资产库","发布复盘","竞品账号研究","AI 内容生产流水线","多账号运营与内容日历","飞书数据同步","视频智能分析","数据管理","部署与使用说明"])
+    page = st.radio("工作模块", ["总览仪表盘","爆款视频拆解","AI 选题工厂","脚本生产中心","内容资产库","发布复盘","竞品账号研究","AI 内容生产流水线","多账号运营与内容日历","飞书数据同步","视频智能分析","数据管理","部署与使用说明"])
     st.divider()
     st.markdown("### AI 接口（可选）")
     provider = st.selectbox("接口类型", ["OpenAI 兼容接口"])
@@ -168,10 +168,6 @@ elif page == "脚本生产中心":
         if st.button("保存为内容项目"):
             add_record("projects",{"项目名称":topic or "未命名脚本","阶段":"脚本完成","脚本":st.session_state.script_result})
             st.success("已保存。")
-
-elif page == "双哥导演｜AI短剧分镜":
-    from director_module import render_director
-    render_director(db, generate, build_prompt, add_record, save_data)
 
 elif page == "内容资产库":
     st.subheader("内容资产库")
