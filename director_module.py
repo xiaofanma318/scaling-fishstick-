@@ -19,7 +19,7 @@ def _load(db,pid):
         if x.get("id")==pid: return {**_default(),**x}
     return _default()
 
-def render_director(db,generate,build_prompt,add_record):
+def render_director(db,generate,build_prompt,add_record,save_data):
     st.markdown("## 🎬 双哥导演 · AI短剧分镜工作台")
     st.caption("基于双哥导演 Skill v7｜对白防串人版进行网页化实现，保留来源署名。")
     rows=db.setdefault("director_projects",[])
@@ -98,6 +98,7 @@ def render_director(db,generate,build_prompt,add_record):
         if p["h3_output"]: st.info("H3 提示词已交付，未生成视频。")
         st.download_button("下载H3 TXT",p["h3_output"],file_name="MiniMax_H3_prompt.txt")
     _save(db,p)
+    save_data()
     c1,c2=st.columns(2)
     with c1: st.download_button("导出项目JSON",json.dumps(p,ensure_ascii=False,indent=2),file_name="director_project.json")
     with c2: st.download_button("导出项目Markdown","\n".join(["# "+p["name"],"> "+AUTHOR,"## 剧本",p["script"],"## 风格",p["style"],"## 分镜",p["storyboard"],"## 角色",p["characters"],"## 对白归属",p["dialogue_map"],"## 连续性",p["continuity"],"## 视频提示词",p["video_prompt"],"## H3",p["h3_output"]]),file_name="director_project.md")
