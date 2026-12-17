@@ -23,10 +23,18 @@ def render_director(db,generate,build_prompt,add_record):
     st.markdown("## 🎬 双哥导演 · AI短剧分镜工作台")
     st.caption("基于双哥导演 Skill v7｜对白防串人版进行网页化实现，保留来源署名。")
     rows=db.setdefault("director_projects",[])
-    opts=["＋ 新建项目"]+[f"{x.get(chr(110)+chr(97)+chr(109)+chr(101),chr(未命名))} · {x.get(chr(117)+chr(112)+chr(100)+chr(97)+chr(116)+chr(101)+chr(100)+chr(95)+chr(97)+chr(116),chr(未保存))}" for x in rows]
+    opts=["＋ 新建项目"]+[f"{x.get('name','未命名')} · {x.get('updated_at','未保存')}" for x in rows]
     choice=st.selectbox("项目",opts)
-    if choice=="＋ 新建项目": p=_default()
-    else: p=_load(db,rows[opts.index(choice)-1]["id"])
+    if choice=="＋ 新建项目":
+        draft_id=st.session_state.get("director_draft_id")
+        if draft_id:
+            p=_load(db,draft_id)
+        else:
+            p=_default()
+            st.session_state.director_draft_id=p["id"]
+    else:
+        p=_load(db,rows[opts.index(choice)-1]["id"])
+        st.session_state.director_draft_id=None
     p["name"]=st.text_input("项目名称",p["name"])
     tabs=st.tabs(["项目与风格","九宫格分镜","角色与连续性","图片与视频提示词","H3交付"])
     with tabs[0]:
